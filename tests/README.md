@@ -29,3 +29,12 @@ node tests/performance-temperature.cjs
 These use synthetic data by default. Optional `ZONE_FIXTURE` and `TEMP_FIXTURE` point to read-only, local snapshots for checking against live source values. The checks cover source loading, the seven whole-flock measures, weighted area totals, missing data, historical cutoffs, CSV export, and temperature range/day/latest-date behavior.
 
 Rebuild these two modules with `python3 ui/build-performance.py`.
+
+Daily loss units and house-versus-peer comparison:
+
+```sh
+python3 ui/build-kqcn-review.py
+node tests/kqcn-review.cjs
+```
+
+The default synthetic fixture checks I/J counts, legacy percentage STD conversion, mixed cumulative percentage formats, correct loss alerts, exact-age matching, exclusion of the selected house, missing-age coverage, all chart metrics, generic comparison, and restoring filters on other pages. `KQCN_REVIEW_FIXTURE` can point to a local read-only TN source snapshot (`raw`, `formatted`, `std`, `catalog`); snapshots are not committed.
