@@ -1,7 +1,7 @@
 /* Whole-flock area comparisons: the same seven measures and formulas as TỔNG QUAN. */
 (()=>{
 'use strict';
-const fields=[['saleAge','Ngày tuổi gà xuất','ngày',1],['lossPct','Hao hụt thực tế','%',2],['feedTotal','Tổng cám ăn','kg',0],['soldWeight','Tổng trọng lượng xuất','kg',0],['bwExport','BW xuất bình quân','kg/con',2],['fcrLot','FCR cả lứa','',2],['bpiLot','BPI cả lứa','',0]];
+const fields=[['saleAge','Ngày tuổi gà xuất TB','ngày',2],['lossPct','Hao hụt thực tế','%',2],['feedTotal','Tổng cám ăn','kg',0],['soldWeight','Tổng trọng lượng xuất','kg',0],['bwExport','BW xuất bình quân','kg/con',2],['fcrLot','FCR cả lứa','',3],['bpiLot','BPI cả lứa','',0]];
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim();
 function parseSummary(values){
  const header=values.findIndex(r=>norm(r[0])==='chuong'&&norm(r[2])==='lua');
@@ -36,7 +36,7 @@ function cohortResult(row){
  const cat=(src.catalog||[]).find(match)||{},arrival=cat.arrival||null,initial=isN(cat.start)?cat.start:last.start;
  const sales=salesAll.filter(r=>r.date<=state.asOf),soldTotal=sales.length?sales.reduce((sum,r)=>sum+r.birds,0):null;
  const soldWeight=sales.length&&sales.every(r=>isN(r.weight)&&r.weight>0)?sales.reduce((sum,r)=>sum+r.weight,0):null;
- const saleDate=sales.map(r=>r.date).sort().at(-1),saleAge=saleDate&&arrival?dayDiff(saleDate,arrival)+1:null;
+ const saleAge=soldTotal>0&&arrival?Math.round(sales.reduce((sum,r)=>sum+r.birds*(dayDiff(r.date,arrival)+1),0)/soldTotal*100)/100:null;
  const lossRows=historyToDate.filter(r=>isN(r.loss)),lossPct=lossRows.length&&initial>0?lossRows.reduce((sum,r)=>sum+r.loss,0)/initial*100:null;
  // TỔNG QUAN sums column R in NHẬP HẰNG NGÀY, not the stock movement sheet NHẬP CÁM.
  const feedRows=historyToDate.filter(r=>isN(r.feedKg)),feedTotal=feedRows.some(r=>r.feedKg>0)?feedRows.reduce((sum,r)=>sum+r.feedKg,0):null;

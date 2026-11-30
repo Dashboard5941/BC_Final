@@ -38,3 +38,13 @@ node tests/kqcn-review.cjs
 ```
 
 The default synthetic fixture checks I/J counts, legacy percentage STD conversion, mixed cumulative percentage formats, correct loss alerts, exact-age matching, exclusion of the selected house, missing-age coverage, all chart metrics, generic comparison, and restoring filters on other pages. `KQCN_REVIEW_FIXTURE` can point to a local read-only TN source snapshot (`raw`, `formatted`, `std`, `catalog`); snapshots are not committed.
+
+Shared whole-flock summary and daily-count chart:
+
+```sh
+python3 ui/build-performance.py
+python3 ui/build-cohort-summary.py
+node tests/cohort-summary-chart.cjs
+```
+
+Synthetic tests verify the overview table uses the same TỔNG QUAN values as area comparisons, including fractional weighted export ages and three-decimal FCR. They also cover historical sale cutoffs, feed-source differences, daily I/J counts, branch totals, zero/missing measurements, and preserved chart alternatives. Set `COHORT_FIXTURE` to a local read-only source snapshot to repeat checks against downloaded live values. The snapshot is not committed.
